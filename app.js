@@ -26,28 +26,50 @@ if('IntersectionObserver' in window){const observer=new IntersectionObserver(ent
 
 // The decorative hero uses CSS animations and pointer parallax only when motion is allowed.
 const heroArt=document.querySelector('#hero-art');
-const motionToggle=document.querySelector('#motion-toggle');
-if(heroArt&&motionToggle){
+if(heroArt){
   const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
   const finePointer=window.matchMedia('(hover: hover) and (pointer: fine)');
-  let userPaused=false;
-  try{userPaused=localStorage.getItem('abhiram-motion')==='paused'}catch{}
   let inView=true,frame=0,point=null;
+  const codeBody=heroArt.querySelector('.code-body');
+  const words=[...codeBody.querySelectorAll('.code-word')];
+  let wordIndex=0,typingTimer=null;
+  const stopTyping=()=>{if(typingTimer!==null){clearTimeout(typingTimer);typingTimer=null}};
+  const renderTyping=()=>{
+    words.forEach((word,i)=>{
+      word.classList.toggle('typed',i<wordIndex);
+      word.classList.toggle('typing-cursor',i===wordIndex-1);
+    });
+  };
+  const typeNext=()=>{
+    typingTimer=null;
+    if(reducedMotion.matches||!inView||document.hidden)return;
+    wordIndex=wordIndex===words.length?1:wordIndex+1;
+    renderTyping();
+    typingTimer=setTimeout(typeNext,wordIndex===words.length?4000:200);
+  };
+  const updateTyping=()=>{
+    if(reducedMotion.matches){
+      stopTyping();
+      codeBody.removeAttribute('data-typing');
+      words.forEach(word=>word.classList.remove('typed','typing-cursor'));
+      wordIndex=0;
+      return;
+    }
+    codeBody.setAttribute('data-typing','');
+    if(!inView||document.hidden){stopTyping();return;}
+    if(typingTimer===null){
+      if(wordIndex===0)typeNext();
+      else typingTimer=setTimeout(typeNext,wordIndex===words.length?4000:200);
+    }
+  };
   const resetTilt=()=>{if(frame)cancelAnimationFrame(frame);frame=0;point=null;['--tilt-x','--tilt-y','--shift-x','--shift-y'].forEach(key=>heroArt.style.removeProperty(key))};
   const updateMotion=()=>{
-    const paused=userPaused||reducedMotion.matches;
+    const paused=reducedMotion.matches;
     heroArt.dataset.motion=paused?'paused':'playing';
     heroArt.dataset.inView=String(inView&&!document.hidden);
-    motionToggle.setAttribute('aria-pressed',String(paused));
-    motionToggle.querySelector('.motion-label').textContent=paused?'Resume motion':'Pause motion';
-    motionToggle.querySelector('.motion-symbol').textContent=paused?'▶':'Ⅱ';
+    updateTyping();
     if(paused||!inView||document.hidden)resetTilt();
   };
-  motionToggle.addEventListener('click',()=>{
-    userPaused=!userPaused;
-    try{localStorage.setItem('abhiram-motion',userPaused?'paused':'playing')}catch{}
-    updateMotion();
-  });
   const onPreferenceChange=()=>updateMotion();
   if(reducedMotion.addEventListener)reducedMotion.addEventListener('change',onPreferenceChange);
   else if(reducedMotion.addListener)reducedMotion.addListener(onPreferenceChange);
@@ -57,7 +79,7 @@ if(heroArt&&motionToggle){
     observer.observe(heroArt);
   }
   heroArt.addEventListener('pointermove',event=>{
-    if(userPaused||reducedMotion.matches||!finePointer.matches||!inView||document.hidden||event.target.closest('button'))return;
+    if(reducedMotion.matches||!finePointer.matches||!inView||document.hidden||event.target.closest('button'))return;
     point={x:event.clientX,y:event.clientY};
     if(!frame)frame=requestAnimationFrame(()=>{
       frame=0;
@@ -72,6 +94,5 @@ if(heroArt&&motionToggle){
     });
   });
   heroArt.addEventListener('pointerleave',resetTilt);
-  motionToggle.addEventListener('pointerenter',resetTilt);
   updateMotion();
 }
