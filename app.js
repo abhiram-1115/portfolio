@@ -22,3 +22,56 @@ document.querySelectorAll('.detail').forEach(b=>b.addEventListener('click',()=>{
 dialog.querySelector('.close').addEventListener('click',()=>dialog.close());dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
 const email='abhiramsrikrishna@gmail.com';document.querySelector('#copy-email').addEventListener('click',async()=>{const status=document.querySelector('#copy-status');try{await navigator.clipboard.writeText(email);status.textContent='Email copied.'}catch{status.textContent=email}});
 if('IntersectionObserver' in window){const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){nav.querySelectorAll('a').forEach(a=>a.classList.toggle('active',a.hash==='#'+entry.target.id))}})},{rootMargin:'-15% 0px -65% 0px'});document.querySelectorAll('main>section[id]').forEach(s=>observer.observe(s))}
+
+
+// The decorative hero uses CSS animations and pointer parallax only when motion is allowed.
+const heroArt=document.querySelector('#hero-art');
+const motionToggle=document.querySelector('#motion-toggle');
+if(heroArt&&motionToggle){
+  const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
+  const finePointer=window.matchMedia('(hover: hover) and (pointer: fine)');
+  let userPaused=false;
+  try{userPaused=localStorage.getItem('abhiram-motion')==='paused'}catch{}
+  let inView=true,frame=0,point=null;
+  const resetTilt=()=>{if(frame)cancelAnimationFrame(frame);frame=0;point=null;['--tilt-x','--tilt-y','--shift-x','--shift-y'].forEach(key=>heroArt.style.removeProperty(key))};
+  const updateMotion=()=>{
+    const paused=userPaused||reducedMotion.matches;
+    heroArt.dataset.motion=paused?'paused':'playing';
+    heroArt.dataset.inView=String(inView&&!document.hidden);
+    motionToggle.setAttribute('aria-pressed',String(paused));
+    motionToggle.querySelector('.motion-label').textContent=paused?'Resume motion':'Pause motion';
+    motionToggle.querySelector('.motion-symbol').textContent=paused?'▶':'Ⅱ';
+    if(paused||!inView||document.hidden)resetTilt();
+  };
+  motionToggle.addEventListener('click',()=>{
+    userPaused=!userPaused;
+    try{localStorage.setItem('abhiram-motion',userPaused?'paused':'playing')}catch{}
+    updateMotion();
+  });
+  const onPreferenceChange=()=>updateMotion();
+  if(reducedMotion.addEventListener)reducedMotion.addEventListener('change',onPreferenceChange);
+  else if(reducedMotion.addListener)reducedMotion.addListener(onPreferenceChange);
+  document.addEventListener('visibilitychange',updateMotion);
+  if('IntersectionObserver' in window){
+    const observer=new IntersectionObserver(entries=>{inView=entries[0].isIntersecting;updateMotion()},{threshold:.05});
+    observer.observe(heroArt);
+  }
+  heroArt.addEventListener('pointermove',event=>{
+    if(userPaused||reducedMotion.matches||!finePointer.matches||!inView||document.hidden||event.target.closest('button'))return;
+    point={x:event.clientX,y:event.clientY};
+    if(!frame)frame=requestAnimationFrame(()=>{
+      frame=0;
+      if(!point)return;
+      const bounds=heroArt.getBoundingClientRect();
+      const x=Math.max(-1,Math.min(1,((point.x-bounds.left)/bounds.width-.5)*2));
+      const y=Math.max(-1,Math.min(1,((point.y-bounds.top)/bounds.height-.5)*2));
+      heroArt.style.setProperty('--tilt-x',(-y*7).toFixed(2)+'deg');
+      heroArt.style.setProperty('--tilt-y',(x*9).toFixed(2)+'deg');
+      heroArt.style.setProperty('--shift-x',(x*5).toFixed(2)+'px');
+      heroArt.style.setProperty('--shift-y',(y*5).toFixed(2)+'px');
+    });
+  });
+  heroArt.addEventListener('pointerleave',resetTilt);
+  motionToggle.addEventListener('pointerenter',resetTilt);
+  updateMotion();
+}
