@@ -12,7 +12,7 @@ The hosted portfolio is currently private and requires the owner's sign-in. This
 
 - Responsive bento-grid layout with a dark glassmorphism design and a persistent light/dark theme.
 - Filterable project gallery and accessible project detail dialogs.
-- Research experience, education, technical skills, GitHub and LinkedIn links.
+- Matching research and community cards with detail dialogs, education, technical skills, GitHub and LinkedIn links.
 - Downloadable resume with the personal phone number removed.
 
 ## Selected projects
@@ -22,7 +22,7 @@ The hosted portfolio is currently private and requires the owner's sign-in. This
 | Vision Estate | Computer vision and semantic search | [Team repository](https://github.com/asrithtanniru/VisionEstate) |
 | InvoiceFlow | Full stack and MCP integration | [Source](https://github.com/abhiram-1115/InvoiceFlow) |
 | MT-ISA | NLP and multi-task learning | [Source](https://github.com/abhiram-1115/MT-ISA) |
-| PDF Chatbot | Generative AI and document Q&A | Portfolio details |
+| PDF Chatbot | Generative AI and document Q&A | [Source](https://github.com/abhiram-1115/chatbot) |
 | QueueCTL | Backend task queue | [Source](https://github.com/abhiram-1115/queueCTL) |
 
 ## Tech stack
@@ -54,4 +54,4 @@ portfolio/
 
 Update the project cards in `index.html` and their detail data in `app.js` together. No environment variables or API keys are required. The commit history is a staged import of the working, AI-assisted portfolio; timestamps reflect this repository setup.
 
-Connect: [GitHub](https://github.com/abhiram-1115) · [LinkedIn](https://www.linkedin.com/in/sri-krishna-abhiram/)
+Connect: [GitHub](https://github.com/abhiram-1115) · [LinkedIn](https://www.linkedin.com/in/sri-krishna-abhiram)
