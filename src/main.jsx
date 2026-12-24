@@ -91,10 +91,18 @@ function App(){
 <path stroke="#5164da" d="M250 53v25m-12-12h24M71 109v16m-8-8h16M266 108l10-8M271 120l12 1"/>
 </svg>
 </section>
-<section id="experience" className="journey section">
-<h2>Experience</h2>
-<button onClick={()=>setSelected(info.community)}><b className="tile">N</b><span><strong>Next Tech Lab</strong><small>Associate · Student tech community</small></span><time>Apr 2025 – Present</time><i>+</i></button>
-<button onClick={()=>setSelected(info.research)}><b className="tile">S</b><span><strong>SRM University, AP</strong><small>Research Intern · Natural language processing</small></span><time>Jun – Aug 2025</time><i>+</i></button>
+<section id="experience" className="section">
+<div className="section-title"><div><p className="eyebrow">EXPERIENCE</p><h2>Research & community.</h2></div></div>
+<div className="experience-grid">
+<article className="panel experience-card">
+<div className="visual research-visual"><div className="visual-label">FEW-SHOT INTENT DETECTION</div><div className="vision-grid"><div className="mini-box"><span className="mini-icon" aria-hidden="true">≋</span><b>Few labeled<br/>examples</b></div><div className="connection" aria-hidden="true"></div><div className="mini-box"><span className="mini-icon" aria-hidden="true">◎</span><b>SimCSE<br/>+ MAML</b></div><div className="connection" aria-hidden="true"></div><div className="mini-box"><span className="mini-icon" aria-hidden="true">⌕</span><b>Intent<br/>classification</b></div></div><div className="visual-caption">Banking77 · SNIPS · Cross-domain adaptation</div></div>
+<div className="project-content"><div className="project-kicker"><span className="category">AI / NLP Research</span><span className="date">Jun – Aug 2025</span></div><h3>Research Intern</h3><p className="experience-org">SRM University, AP</p><p className="experience-description">Built a few-shot intent classification system for voice assistants using SimCSE and MAML. Applied NLP embeddings and cross-domain adaptation on Banking77 and SNIPS datasets.</p><div className="tags"><span>Python</span><span>PyTorch</span><span>SimCSE</span><span>MAML</span></div><div className="project-actions"><button className="textlink detail" data-project="research" onClick={()=>setSelected(info.research)}>Research details</button><a className="textlink" href="https://github.com/abhiram-1115/few_shot_intent_detection" target="_blank" rel="noopener">GitHub</a></div></div>
+</article>
+<article className="panel experience-card">
+<div className="visual community-visual"><div className="visual-label">STUDENT TECH COMMUNITY</div><div className="community-mark"><span className="community-emblem" aria-hidden="true">✳</span><div><b>Next Tech Lab</b><small>QS-awarded student-run community</small></div></div><div className="community-focus"><span>Technology</span><span>Collaboration</span><span>Learning</span></div></div>
+<div className="project-content"><div className="project-kicker"><span className="category">Technical Community</span><span className="date">Apr 2025 – Present</span></div><h3>Associate</h3><p className="experience-org">Next Tech Lab · SRM University, AP</p><p className="experience-description">Part of a QS-awarded, student-run tech community, exploring technology and collaborative engineering with peers.</p><div className="tags"><span>Collaborative learning</span><span>Engineering</span><span>Student community</span></div><div className="project-actions"><button className="textlink detail" data-project="community" onClick={()=>setSelected(info.community)}>Community details</button></div></div>
+</article>
+</div>
 </section>
 <section id="work" className="section">
 <div className="section-title"><div><p className="eyebrow">SELECTED WORK</p><h2>Selected projects</h2></div><a className="textlink" href="https://github.com/abhiram-1115?tab=repositories" target="_blank" rel="noopener">All repositories</a></div>
@@ -111,7 +119,7 @@ function App(){
 </div>
 </section>
 <section id="contact" className="section contact panel">
-<div><p className="eyebrow">GET IN TOUCH</p><h2>Let's build<br/><span className="gradient-text">something meaningful.</span></h2><p>Feel free to reach out about software engineering, AI/ML opportunities or interesting projects.</p><div className="contact-actions flex items-center flex-wrap gap-3"><a className="button primary" href="mailto:abhiramsrikrishna@gmail.com">Say hello</a><button className="button secondary" id="copy-email">Copy email</button></div><span id="copy-status" role="status"></span></div>
+<div><p className="eyebrow">GET IN TOUCH</p><h2>Let’s talk.</h2><p>I’m open to software engineering and AI/ML internships. Have a role or project in mind? Send me a few details.</p><div className="contact-actions flex items-center flex-wrap gap-3"><a className="button primary" href="mailto:abhiramsrikrishna@gmail.com">Email me</a><button className="button secondary" id="copy-email">Copy email</button></div><span id="copy-status" role="status"></span></div>
 <div className="contact-links"><a href="mailto:abhiramsrikrishna@gmail.com"><span>Email</span><b>abhiramsrikrishna@gmail.com</b></a><a href="https://www.linkedin.com/in/sri-krishna-abhiram" target="_blank" rel="noopener"><span>LinkedIn</span><b>linkedin.com/in/sri-krishna-abhiram</b></a><a href="https://github.com/abhiram-1115" target="_blank" rel="noopener"><span>GitHub</span><b>@abhiram-1115</b></a></div>
 </section>
 </main>
