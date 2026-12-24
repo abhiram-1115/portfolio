@@ -196,3 +196,6 @@ html[data-theme=dark] .intro :is(mark,p a){color:var(--intro-highlight-ink)}
 .datathon-gallery img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain}
 .datathon-gallery figcaption{font-size:13px;color:var(--muted);margin-top:6px}
 @media(max-width:560px){.datathon-gallery{grid-template-columns:1fr;gap:13px}}
+
+/* Keep the header brand near the viewport's top-left edge without moving the other navigation items. */
+.nav .brand{position:relative;left:min(0px,calc(24px + (min(1030px,89vw) - 100vw) / 2))}
