@@ -140,3 +140,11 @@ html[data-theme=dark] .intro :is(mark,p a){color:#22232a}
 button+button .tile{background:#ffecc3;color:#884613}
 @media(max-width:850px){.intro{gap:3%}.navlinks{gap:10px}.nav{gap:8px}.navlinks a{font-size:13px}}
 @media(max-width:700px){.intro{display:block;position:relative;padding:42px 0 20px}.sketch{position:absolute;right:0;top:20px;width:23%}.intro h1{font-size:clamp(26px,7.6vw,40px);margin-bottom:40px}.journey button{display:grid;grid-template-columns:auto 1fr auto;gap:2px 12px}.journey time{grid-column:2;margin:0;font-size:13px}.journey i{grid-column:3;grid-row:1;margin:0}.journey small{font-size:14px}.nav-resume{display:block;font-size:13px}.nav .brand{font-size:20px}.nav-actions{gap:3px}.section-title h2,.journey h2{font-size:25px}}
+
+.section.contact{padding:clamp(20px,4vw,44px);gap:clamp(22px,4vw,44px);grid-template-columns:1fr 1fr}
+.contact > div,.contact-links a{min-width:0}
+.contact-links a{position:relative;padding-right:36px}
+.contact-links a::after{content:"↗";position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--accent)}
+.contact-links span{color:var(--muted)}
+.contact-actions{display:flex;flex-wrap:wrap;gap:12px}
+@media(max-width:900px){.section.contact,.experience-grid{grid-template-columns:minmax(0,1fr)}}
