@@ -91,7 +91,26 @@ function App(){
 <path stroke="#5164da" d="M250 53v25m-12-12h24M71 109v16m-8-8h16M266 108l10-8M271 120l12 1"/>
 </svg>
 </section>
-<section id="about" className="journey section"><h2>Education &amp; recognition</h2><p>B.Tech in Computer Science and Engineering · SRM University, AP · 2023–2027 · 8.22 CGPA</p><p>2nd Runner-Up · Datathon 2026, national hackathon</p></section>
+<section id="about" className="journey section"><h2>Education &amp; recognition</h2><p>B.Tech in Computer Science and Engineering · SRM University, AP · 2023–2027 · 8.22 CGPA</p><article className="recognition-card" aria-labelledby="datathon-title">
+  <div className="recognition-copy">
+    <h3 id="datathon-title">Second Runner-up · Datathon 2K26</h3>
+    <p>Coimbatore Institute of Technology · National hackathon</p>
+    <p>₹15,000 team prize · Team Jalebi Rabdi</p>
+  </div>
+  <div className="datathon-gallery">
+    {[
+      ['datathon-award.webp','Holding the Datathon Second Runner-up award board at Coimbatore Institute of Technology','Award moment',2048,1536],
+      ['datathon-team.webp','Team receiving the Datathon Second Runner-up award on stage','Team award ceremony',2048,1364]
+    ].map(([file,alt,caption,width,height])=>(
+      <figure key={file}>
+        <a href={import.meta.env.BASE_URL+'images/'+file} target="_blank" rel="noopener noreferrer" aria-label={'Open full-size photo: '+caption}>
+          <img src={import.meta.env.BASE_URL+'images/'+file} alt={alt} width={width} height={height} loading="lazy" decoding="async"/>
+        </a>
+        <figcaption>{caption}</figcaption>
+      </figure>
+    ))}
+  </div>
+</article></section>
 <section id="experience" className="section">
 <div className="section-title"><div><p className="eyebrow">EXPERIENCE</p><h2>Research & community.</h2></div></div>
 <div className="experience-grid">

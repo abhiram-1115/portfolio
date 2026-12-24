@@ -183,3 +183,16 @@ html[data-theme=light]{--intro-highlight:#dcebdc;--intro-highlight-alt:#f3e6c7;-
 .intro mark,.intro mark+mark,.intro p a,.intro p a:nth-child(2),.intro p a:last-child{background:var(--intro-highlight);color:var(--intro-highlight-ink);font-weight:600;padding:2px 5px;border-radius:4px}
 .intro mark+mark,.intro p a:nth-child(2){background:var(--intro-highlight-alt)}
 html[data-theme=dark] .intro :is(mark,p a){color:var(--intro-highlight-ink)}
+
+
+/* Datathon recognition photographs */
+.recognition-card{margin-top:18px;padding:clamp(14px,3vw,22px);border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.recognition-copy h3{font-size:19px;line-height:1.4;margin:0 0 5px;color:var(--text);font-weight:650}
+.recognition-copy p{margin:4px 0;color:var(--muted);font-size:15px}
+.datathon-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:15px}
+.datathon-gallery figure{min-width:0;margin:0}
+.datathon-gallery a{display:block;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:var(--surface2);cursor:zoom-in;transition:border-color .2s}
+.datathon-gallery a:hover{border-color:var(--accent)}
+.datathon-gallery img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain}
+.datathon-gallery figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+@media(max-width:560px){.datathon-gallery{grid-template-columns:1fr;gap:13px}}
