@@ -1,9 +1,1 @@
-# Local/editor files
-.DS_Store
-Thumbs.db
-.vscode/
-.idea/
-.env
-.env.*
-!.env.example
 node_modules/
