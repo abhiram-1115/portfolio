@@ -176,3 +176,10 @@ html[data-theme=dark] .intro :is(mark,p a){color:var(--text)}
 .sketch path[fill="#7186ff"]{fill:#829e91}
 .sketch path[stroke="#5065df"],.sketch path[stroke="#5164da"]{stroke:#648a79}
 .gradient-text{background:none;color:var(--accent)}
+
+/* Restore readable, understated introduction highlights in both themes. */
+:root{--intro-highlight:#354b40;--intro-highlight-alt:#4b4433;--intro-highlight-ink:#f1f0ed}
+html[data-theme=light]{--intro-highlight:#dcebdc;--intro-highlight-alt:#f3e6c7;--intro-highlight-ink:#26372d}
+.intro mark,.intro mark+mark,.intro p a,.intro p a:nth-child(2),.intro p a:last-child{background:var(--intro-highlight);color:var(--intro-highlight-ink);font-weight:600;padding:2px 5px;border-radius:4px}
+.intro mark+mark,.intro p a:nth-child(2){background:var(--intro-highlight-alt)}
+html[data-theme=dark] .intro :is(mark,p a){color:var(--intro-highlight-ink)}
