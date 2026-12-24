@@ -63,7 +63,7 @@ function App(){
 <header className="nav-shell">
 <nav className="nav wrap" aria-label="Main navigation">
 <a className="brand" href="#home" aria-label="Abhiram home">Abhiram<span className="brand-dot">.</span></a>
-<div className="navlinks" id="navlinks"><a href="#experience">Experience</a><a href="#work">Projects</a><a href="#about">Education</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div>
+<div className="navlinks" id="navlinks"><a href="#about">Education</a><a href="#experience">Experience</a><a href="#work">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div>
 <div className="nav-actions"><button id="theme" className="iconbtn" type="button" aria-label="Switch to light theme">☀</button><a className="nav-resume" href="Abhiram_Resume.pdf" target="_blank" rel="noopener">Resume</a><button id="menu" className="iconbtn menu" aria-label="Open navigation" aria-controls="navlinks" aria-expanded="false">☰</button></div>
 </nav>
 </header>
@@ -91,6 +91,7 @@ function App(){
 <path stroke="#5164da" d="M250 53v25m-12-12h24M71 109v16m-8-8h16M266 108l10-8M271 120l12 1"/>
 </svg>
 </section>
+<section id="about" className="journey section"><h2>Education &amp; recognition</h2><p>B.Tech in Computer Science and Engineering · SRM University, AP · 2023–2027 · 8.22 CGPA</p><p>2nd Runner-Up · Datathon 2026, national hackathon</p></section>
 <section id="experience" className="section">
 <div className="section-title"><div><p className="eyebrow">EXPERIENCE</p><h2>Research & community.</h2></div></div>
 <div className="experience-grid">
@@ -108,7 +109,6 @@ function App(){
 <div className="section-title"><div><p className="eyebrow">SELECTED WORK</p><h2>Selected projects</h2></div><a className="textlink" href="https://github.com/abhiram-1115?tab=repositories" target="_blank" rel="noopener">All repositories</a></div>
 <Projects setSelected={setSelected}/>
 </section>
-<section id="about" className="journey section"><h2>Education &amp; recognition</h2><p>B.Tech in Computer Science and Engineering · SRM University, AP · 2023–2027 · 8.22 CGPA</p><p>2nd Runner-Up · Datathon 2026, national hackathon</p></section>
 <section id="skills" className="section">
 <div className="section-title"><div><p className="eyebrow">TECHNICAL TOOLKIT</p><h2>Skills</h2></div></div>
 <div className="skill-grid">
