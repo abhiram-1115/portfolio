@@ -199,3 +199,14 @@ html[data-theme=dark] .intro :is(mark,p a){color:var(--intro-highlight-ink)}
 
 /* Keep the header brand near the viewport's top-left edge without moving the other navigation items. */
 .nav .brand{position:relative;left:min(0px,calc(24px + (min(1030px,89vw) - 100vw) / 2))}
+
+/* Accessible two-state theme switch. The active icon follows the saved theme. */
+.theme-toggle{position:relative;isolation:isolate;display:grid;grid-template-columns:1fr 1fr;place-items:center;flex:none;width:72px;height:36px;padding:3px;border:1px solid var(--line);border-radius:999px;background:var(--surface2);color:var(--sub);line-height:1;transition:background .2s,border-color .2s}
+.theme-toggle:hover{border-color:var(--accent)}
+.theme-indicator{position:absolute;z-index:-1;top:3px;bottom:3px;left:3px;width:calc(50% - 3px);border-radius:999px;background:var(--surface);box-shadow:0 1px 3px #0002;transition:transform .22s ease,background .22s;pointer-events:none}
+.theme-toggle svg{display:block;pointer-events:none}
+html[data-theme=light] .theme-sun,html[data-theme=dark] .theme-moon{color:var(--accent)}
+html[data-theme=dark] .theme-indicator{transform:translateX(100%)}
+html[data-theme=dark] .sketch circle[fill="#e6eaff"]{fill:#46584e}
+@media(max-width:420px){.theme-toggle{width:64px;height:36px}.theme-toggle svg{width:16px;height:16px}.nav-resume{padding:7px 10px}.nav .menu{width:36px}}
+@media(prefers-reduced-motion:reduce){.theme-toggle,.theme-indicator{transition:none}}
